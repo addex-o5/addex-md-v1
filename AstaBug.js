@@ -15,7 +15,7 @@ const { TelegraPh, UploadFileUgu, webp2mp4File } = require('./lib/uploader')
 const { toAudio } = require('./lib/converter')
 const { getGroupAdmins, formatp, isUrl, sleep, runtime, fetchJson, getBuffer, json, generateProfilePicture, getRandom } = require('./lib/myfunc')
 let afk = require("./lib/afk");
-const { addPremiumUser, getPremiumPosition, expiredCheck, checkPremiumUser } = require('./lib/premiun')
+const { addPremiumUser, getPremiumPosition, expiredCheck, checkPremiumUser } = require('./lib/premium')
 const { fetchBuffer } = require("./lib/myfunc2")
 
 //bug database
@@ -279,7 +279,7 @@ sendzip(buffer)
 }
 
 const senddocu = (teks) => {
-haikal.sendMessage(from, { document: teks, mimetype: 'application/pdf'}, {quoted:m})
+XeonBotInc.sendMessage(from, { document: teks, mimetype: 'application/pdf'}, {quoted:m})
 }
 for (let BhosdikaXeon of DocXeon) {
 if (budy === BhosdikaXeon) {
@@ -1342,7 +1342,7 @@ break
                 if (args.length < 1) return replygcxeon('Enter the name of the sticker')
                 if (!StickerXeon.includes(q)) return replygcxeon("Name Not Registered in Database")
                 let wanu = StickerXeon.indexOf(q)
-                StickerXeonBotInc.splice(wanu, 1)
+                StickerXeon.splice(wanu, 1)
                 fs.writeFileSync('./database/autoreply/sticker.json', JSON.stringify(StickerXeon))
                 fs.unlinkSync(`./AstaMedia/sticker/${q}.webp`)
                 replygcxeon(`Successfully Removed Sticker ${q}`)
@@ -1420,7 +1420,7 @@ let teks = `${text}`
 {
 if (ApkXeon.includes(teks)) return replygcxeon("This name is already in use")
 let delb = await XeonBotInc.downloadAndSaveMediaMessage(quoted)
-apknye.push(teks)
+ApkXeon.push(teks)
 await fsx.copy(delb, `./AstaMedia/apk/${teks}.apk`)
 fs.writeFileSync('./database/autoreply/apk.json', JSON.stringify(ApkXeon))
 fs.unlinkSync(delb)
@@ -1461,7 +1461,7 @@ let teks = `${text}`
 {
 if (DocXeon.includes(teks)) return replygcxeon("This name is already in use")
 let delb = await XeonBotInc.downloadAndSaveMediaMessage(quoted)
-docunye.push(teks)
+DocXeon.push(teks)
 await fsx.copy(delb, `./AstaMedia/doc/${teks}.pdf`)
 fs.writeFileSync('./database/autoreply/doc.json', JSON.stringify(DocXeon))
 fs.unlinkSync(delb)
@@ -1476,8 +1476,8 @@ if (args.length < 1) return replygcxeon('Enter the name')
 let teks = `${text}`
 {
 if (!DocXeon.includes(teks)) return replygcxeon("This name does not exist in the database")
-let wanu = DocApk.indexOf(teks)
-docunye.splice(wanu, 1)
+let wanu = DocXeon.indexOf(teks)
+DocXeon.splice(wanu, 1)
 fs.writeFileSync('./database/autoreply/doc.json', JSON.stringify(DocXeon))
 fs.unlinkSync(`./AstaMedia/doc/${teks}.pdf`)
 replygcxeon(`Successfully deleted pdf ${teks}`)
@@ -1487,10 +1487,10 @@ break
 case 'listpdf': {
 await loading()
 let teksoooo = '┌──⭓「 *PDF LIST* 」\n│\n'
-for (let x of docunye) {
+for (let x of DocXeon) {
 teksoooo += `│⭔ ${x}\n`
 }
-teksoooo += `│\n└────────────⭓\n\n*Total : ${docunye.length}*`
+ teksoooo += `│\n└────────────⭓\n\n*Total : ${DocXeon.length}*`
 replygcxeon(teksoooo)
 }
 break
@@ -2300,7 +2300,7 @@ if (!isPremium) return replygcxeon(mess.prem)
 if (!args[0]) return replygcxeon(`Use ${prefix+command} link\nExample ${prefix+command} https://chat.whatsapp.com/JVKKTg3rmmiKEL3MQBVplg`)
 await loading()
 let result = args[0].split('https://chat.whatsapp.com/')[1]
-let xeongc = await haikal.groupAcceptInvite(result)
+let xeongc = await XeonBotInc.groupAcceptInvite(result)
 amount = "30"
 for (let i = 0; i < amount; i++) {
 const xeonybug1 = xeontext4
