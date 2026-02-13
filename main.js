@@ -7,7 +7,7 @@ const FileType = require('file-type')
 const PhoneNumber = require('awesome-phonenumber')
 const { imageToWebp, videoToWebp, writeExifImg, writeExifVid } = require('./lib/exif')
 const { smsg, getBuffer } = require('./lib/myfunc')
-const { delay, PHONENUMBER_MCC, makeCacheableSignalKeyStore, useMultiFileAuthState, fetchLatestBaileysVersion, downloadContentFromMessage, makeInMemoryStore, jidDecode } = require("@whiskeysockets/baileys")
+const { delay, PHONENUMBER_MCC, makeCacheableSignalKeyStore, useMultiFileAuthState, fetchLatestBaileysVersion, downloadContentFromMessage, makeInMemoryStore, jidDecode, jidNormalizedUser } = require("@whiskeysockets/baileys")
 const NodeCache = require("node-cache")
 const Pino = require("pino")
 const readline = require("readline")
@@ -21,8 +21,10 @@ const store = makeInMemoryStore({
     })
 })
 
-let phoneNumber = "916909137213"
+let phoneNumber = global.ownernumber
 let owner = JSON.parse(fs.readFileSync('./database/owner.json'))
+let premium = JSON.parse(fs.readFileSync('./database/premium.json'))
+const { expiredCheck } = require('./lib/premium')
 
 const pairingCode = !!phoneNumber || process.argv.includes("--pairing-code")
 const useMobile = process.argv.includes("--mobile")
@@ -62,7 +64,6 @@ const {  state, saveCreds } =await useMultiFileAuthState(`./session`)
    if (pairingCode && !AstaBotInc.authState.creds.registered) {
       if (useMobile) throw new Error('Cannot use pairing code with mobile api')
 
-      let phoneNumber
       if (!!phoneNumber) {
          phoneNumber = phoneNumber.replace(/[^0-9]/g, '')
 
@@ -160,6 +161,7 @@ const {  state, saveCreds } =await useMultiFileAuthState(`./session`)
 AstaBotInc.ev.on("connection.update",async  (s) => {
         const { connection, lastDisconnect } = s
         if (connection == "open") {
+            expiredCheck(AstaBotInc, premium)
         	console.log(chalk.magenta(` `))
             console.log(chalk.yellow(`🌿Connected to => ` + JSON.stringify(AstaBotInc.user, null, 2)))
 			await delay(1999)
